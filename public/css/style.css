@@ -1,0 +1,1022 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: dark;
+  --background: #111827;
+  --card: #1f2937;
+  --text: #f3f4f6;
+  --muted: #9ca3af;
+  --border: #374151;
+  --accent: #5289e8;
+  --accent-hover: #3d72cc;
+  --input: #111827;
+  --danger: #ef4444;
+  --success: #22c55e;
+  --shadow: rgba(0, 0, 0, 0.15);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --background: #f3f5f9;
+  --card: #ffffff;
+  --text: #202938;
+  --muted: #7b8494;
+  --border: #dce1e9;
+  --accent: #3974db;
+  --accent-hover: #285fbd;
+  --input: #ffffff;
+  --danger: #dc4444;
+  --success: #159447;
+  --shadow: rgba(0, 0, 0, 0.07);
+}
+
+body {
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  transition: background 0.2s, color 0.2s;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 12px 13px;
+  background: var(--input);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--accent);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Авторизация */
+
+.auth-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  position: relative;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  padding: 40px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 8px 30px var(--shadow);
+}
+
+.logo {
+  color: var(--accent);
+  font-size: 28px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.auth-card .logo {
+  display: block;
+  margin-bottom: 30px;
+}
+
+h1 {
+  font-size: 26px;
+  margin-bottom: 10px;
+}
+
+h2 {
+  font-size: 21px;
+  margin-bottom: 22px;
+}
+
+h3 {
+  font-size: 19px;
+  margin-bottom: 16px;
+}
+
+h4 {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 30px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.password-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-wrapper input {
+  padding-right: 48px;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 10px;
+  padding: 5px;
+  background: transparent;
+  color: var(--muted);
+  border: none;
+}
+
+.password-toggle:hover {
+  color: var(--text);
+}
+
+.password-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+
+.submit-button {
+  padding: 13px 18px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.submit-button:hover {
+  background: var(--accent-hover);
+}
+
+.register-text {
+  text-align: center;
+  margin-top: 25px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+#message {
+  margin-top: 15px;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* Переключатель темы */
+
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 10px 14px;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+}
+
+.theme-toggle svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.auth-container > .theme-toggle {
+  position: absolute;
+  top: 25px;
+  right: 25px;
+}
+
+/* Личный кабинет */
+
+.dashboard {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.dashboard-header {
+  min-height: 82px;
+  padding: 18px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+}
+
+.dashboard-header .logo {
+  margin: 0;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logout-button,
+.secondary-button,
+.danger-button {
+  padding: 10px 15px;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.logout-button:hover,
+.secondary-button:hover {
+  background: var(--background);
+  border-color: var(--accent);
+}
+
+.danger-button {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.danger-button:hover {
+  background: var(--danger);
+  color: white;
+}
+
+.dashboard-content {
+  width: 100%;
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 45px 25px;
+}
+
+.dashboard-content > h1 {
+  font-size: 28px;
+}
+
+.dashboard-content > .subtitle {
+  margin-bottom: 30px;
+}
+
+.dashboard-content .auth-card {
+  max-width: none;
+  margin-bottom: 25px;
+  padding: 30px;
+}
+
+.profile-card h2 {
+  margin-bottom: 20px;
+}
+
+#profile {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+#profile p {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 15px;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+#profile strong {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+#dashboardActions {
+  padding: 25px 30px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+/* Навигация администратора */
+
+.admin-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 25px 0;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.admin-nav-button {
+  padding: 11px 18px;
+  background: var(--background);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.admin-nav-button:hover {
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+.admin-nav-button.active {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+.admin-section {
+  min-height: 150px;
+  padding: 10px 0;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+
+.section-heading h3 {
+  margin-bottom: 6px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Формы */
+
+.data-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 20px 0 30px;
+  padding: 22px;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.data-form h3 {
+  margin-bottom: 5px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.data-form .submit-button {
+  align-self: flex-start;
+  min-width: 180px;
+}
+
+.inline-label {
+  min-width: 150px;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.select-label {
+  max-width: 500px;
+  margin: 15px 0 20px;
+}
+
+.subsection-title {
+  margin-top: 30px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Карточки */
+
+.data-list,
+.appointment-list,
+.doctor-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.data-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 18px;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.data-card-main {
+  min-width: 0;
+}
+
+.data-card-main h4 {
+  overflow-wrap: anywhere;
+}
+
+.data-card-main p {
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.data-card-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 9px;
+  min-width: 150px;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.status-booked {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.status-completed {
+  color: var(--success);
+  border-color: var(--success);
+}
+
+.status-cancelled,
+.status-no_show {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.empty-state {
+  padding: 20px;
+  color: var(--muted);
+  background: var(--background);
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.error-message {
+  margin-top: 10px;
+  color: var(--danger);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.success-message {
+  margin-top: 10px;
+  color: var(--success);
+  font-size: 14px;
+}
+
+/* Расписание и свободное время */
+
+.slots-title {
+  margin: 15px 0 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.slots-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 12px 0;
+}
+
+.slot-button {
+  min-width: 75px;
+  padding: 10px 12px;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.slot-button:hover,
+.slot-button.selected {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+/* Карточки врачей */
+
+.doctor-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 18px;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.doctor-card h4 {
+  font-size: 16px;
+  margin-bottom: 7px;
+}
+
+.doctor-card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.doctor-status {
+  color: var(--accent);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* Адаптация */
+
+@media (max-width: 700px) {
+  .data-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .data-card-actions {
+    width: 100%;
+  }
+
+  .data-card-actions button {
+    width: 100%;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .auth-card {
+    padding: 28px 22px;
+  }
+
+  .auth-container > .theme-toggle {
+    top: 15px;
+    right: 15px;
+  }
+
+  .dashboard-header {
+    padding: 16px 20px;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .header-actions {
+    gap: 8px;
+  }
+
+  .theme-toggle {
+    padding: 9px 10px;
+    font-size: 12px;
+  }
+
+  .dashboard-content {
+    padding: 30px 18px;
+  }
+
+  .dashboard-content .auth-card {
+    padding: 22px;
+  }
+
+  #dashboardActions {
+    padding: 20px 16px;
+  }
+
+  #profile {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .admin-navigation {
+    gap: 8px;
+  }
+
+  .admin-nav-button {
+    flex: 1 1 auto;
+    padding: 10px 12px;
+  }
+
+  .data-form {
+    padding: 16px;
+  }
+}
+/* Фотографии и редактирование врачей */
+
+.doctor-admin-card {
+  display: block;
+  padding: 22px;
+}
+
+.doctor-edit-form {
+  width: 100%;
+}
+
+.doctor-edit-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  margin-bottom: 18px;
+}
+
+.doctor-edit-heading h4 {
+  margin-bottom: 6px;
+}
+
+.doctor-edit-heading p {
+  color: var(--muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.doctor-photo-field {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 8px 0 18px;
+}
+
+.doctor-photo-field input[type="file"] {
+  max-width: 100%;
+  padding: 9px;
+}
+
+.doctor-photo-preview {
+  width: 132px;
+  height: 132px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.doctor-remove-photo {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 9px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.doctor-remove-photo input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+}
+
+.doctor-edit-form > .secondary-button {
+  align-self: flex-start;
+  margin-top: 4px;
+}
+
+.doctor-edit-message {
+  min-height: 0;
+}
+
+@media (max-width: 600px) {
+  .doctor-admin-card {
+    padding: 16px;
+  }
+
+  .doctor-edit-heading {
+    flex-direction: column;
+  }
+}
+
+.booking-doctor-preview {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 2px 0 12px;
+  padding: 12px;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.booking-doctor-preview img {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.booking-doctor-preview p {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.profile-doctor-photo {
+  grid-column: 1 / -1;
+}
+
+.profile-doctor-photo img {
+  width: 112px;
+  height: 112px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.doctor-camera-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.doctor-camera-video {
+  width: min(100%, 360px);
+  max-height: 270px;
+  object-fit: cover;
+  background: #000;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+
+/* Поиск по спискам и предпросмотр фотографий */
+.list-search {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 520px;
+  margin: 14px 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.filter-hidden { display: none !important; }
+
+.doctor-photo-field {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 12px 0;
+}
+
+.doctor-photo-preview {
+  display: block;
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.doctor-camera-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.doctor-camera-video {
+  width: min(100%, 420px);
+  max-height: 320px;
+  object-fit: cover;
+  border-radius: 10px;
+  background: #000;
+}
+
+.doctor-remove-photo {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.doctor-remove-photo input { width: auto; }
+
+.list-filter-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+  margin: 14px 0;
+}
+
+.list-filter-controls .list-search {
+  flex: 1 1 280px;
+  margin: 0;
+}
+
+.list-status-filter,
+.list-date-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 150px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Дополнительные элементы расписания и уведомлений */
+.profile-notifications {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.notification-list,
+.available-day-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.notification-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--card);
+}
+
+.notification-item.is-unread {
+  border-color: var(--accent);
+}
+
+.notification-item p {
+  margin: 0.35rem 0;
+}
+
+.notification-item small,
+.muted-text {
+  color: var(--muted);
+}
+
+.weekday-checkboxes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  margin: 0.75rem 0;
+}
+
+.weekday-checkboxes label,
+.data-form label:has(input[type="checkbox"]) {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.weekday-checkboxes input,
+.data-form label:has(input[type="checkbox"]) input {
+  width: auto;
+}
+
+.available-day {
+  margin: 0.75rem 0;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+}
+
+.available-day h4 {
+  margin-bottom: 0.65rem;
+  text-transform: capitalize;
+}
+
+.slot-search-actions,
+.doctor-status-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.reschedule-panel,
+.referral-form {
+  margin-top: 0.85rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--card);
+}
+
+.schedule-edit-form .form-grid {
+  margin-bottom: 0.75rem;
+}
+
+@media (max-width: 640px) {
+  .notification-item {
+    flex-direction: column;
+  }
+
+  .slot-search-actions > button {
+    width: 100%;
+  }
+}

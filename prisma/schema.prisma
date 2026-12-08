@@ -1,0 +1,195 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserRole {
+  USER
+  DOCTOR
+  ADMIN
+}
+
+enum DoctorEmploymentStatus {
+  ACTIVE
+  ON_LEAVE
+  INACTIVE
+}
+
+enum ScheduleExceptionType {
+  DAY_OFF
+  EXTRA_SHIFT
+}
+
+enum AppointmentStatus {
+  BOOKED
+  CANCELLED
+  COMPLETED
+  NO_SHOW
+}
+
+enum ReferralStatus {
+  PENDING
+  ACCEPTED
+  DECLINED
+  USED
+  EXPIRED
+}
+
+enum NotificationType {
+  APPOINTMENT_CREATED
+  APPOINTMENT_CANCELLED
+  APPOINTMENT_RESCHEDULED
+  APPOINTMENT_REMINDER
+  APPOINTMENT_COMPLETED
+  APPOINTMENT_NO_SHOW
+  REFERRAL_CREATED
+}
+
+model User {
+  id           String   @id @default(uuid()) @db.Uuid
+  firstName    String
+  lastName     String
+  middleName   String?
+  birthDate    DateTime @db.Date
+  phone        String
+  email        String   @unique
+  passwordHash String
+  role         UserRole @default(USER)
+
+  doctor       Doctor?
+  appointments Appointment[]
+  referrals    Referral[]
+  notifications Notification[]
+
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+}
+
+model Doctor {
+  id               String                 @id @default(uuid()) @db.Uuid
+  userId           String                 @unique @db.Uuid
+  specialtyId      String                 @db.Uuid
+  photoUrl         String?
+  employmentStatus DoctorEmploymentStatus @default(ACTIVE)
+  appointmentDuration Int @default(20)
+
+  user               User                      @relation(fields: [userId], references: [id])
+  specialty          Specialty                 @relation(fields: [specialtyId], references: [id])
+  schedules          DoctorSchedule[]
+  scheduleExceptions DoctorScheduleException[]
+  appointments       Appointment[]
+  sentReferrals      Referral[]                @relation("ReferringDoctor")
+  receivedReferrals  Referral[]                @relation("TargetDoctor")
+
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+}
+
+model Specialty {
+  id          String  @id @default(uuid()) @db.Uuid
+  name        String  @unique
+  description String?
+  isActive    Boolean @default(true)
+
+  doctors Doctor[]
+
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+}
+
+model DoctorSchedule {
+  id        String   @id @default(uuid()) @db.Uuid
+  doctorId  String   @db.Uuid
+  dayOfWeek Int
+  startTime DateTime @db.Time(0)
+  endTime   DateTime @db.Time(0)
+
+  doctor Doctor @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+
+  @@index([doctorId, dayOfWeek])
+}
+
+model DoctorScheduleException {
+  id        String                @id @default(uuid()) @db.Uuid
+  doctorId  String                @db.Uuid
+  date      DateTime              @db.Date
+  type      ScheduleExceptionType
+  reason    String?
+  startTime DateTime?             @db.Time(0)
+  endTime   DateTime?             @db.Time(0)
+
+  doctor Doctor @relation(fields: [doctorId], references: [id], onDelete: Cascade)
+
+  @@index([doctorId, date])
+}
+
+model Appointment {
+  id                String            @id @default(uuid()) @db.Uuid
+  patientId         String            @db.Uuid
+  doctorId          String            @db.Uuid
+  appointmentDate   DateTime            @db.Timestamptz(3)
+  duration          Int               @default(20)
+  reason            String?
+  comment           String?
+  patientFirstName  String
+  patientLastName   String
+  patientMiddleName String?
+  patientPhone      String
+  status            AppointmentStatus @default(BOOKED)
+  conclusion        String?
+  trashedAt         DateTime?           @db.Timestamptz(3)
+
+  patient User   @relation(fields: [patientId], references: [id])
+  doctor  Doctor @relation(fields: [doctorId], references: [id])
+  notifications Notification[]
+  referral      Referral?
+
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @db.Timestamptz(3)
+
+  @@index([patientId, appointmentDate])
+  @@index([doctorId, appointmentDate])
+  @@index([status])
+}
+
+model Referral {
+  id                String         @id @default(uuid()) @db.Uuid
+  appointmentId     String?        @unique @db.Uuid
+  patientId         String         @db.Uuid
+  referringDoctorId String         @db.Uuid
+  targetDoctorId    String         @db.Uuid
+  reason            String
+  status            ReferralStatus @default(PENDING)
+  createdAt         DateTime       @default(now()) @db.Timestamptz(3)
+  expiresAt         DateTime            @db.Timestamptz(3)
+
+  patient         User        @relation(fields: [patientId], references: [id])
+  appointment     Appointment? @relation(fields: [appointmentId], references: [id], onDelete: SetNull)
+  referringDoctor Doctor      @relation("ReferringDoctor", fields: [referringDoctorId], references: [id])
+  targetDoctor    Doctor @relation("TargetDoctor", fields: [targetDoctorId], references: [id])
+
+  @@index([patientId])
+  @@index([targetDoctorId])
+}
+
+
+model Notification {
+  id            String           @id @default(uuid()) @db.Uuid
+  userId        String           @db.Uuid
+  appointmentId String?          @db.Uuid
+  dedupeKey     String?          @unique
+  type          NotificationType
+  title         String
+  message       String
+  readAt        DateTime?        @db.Timestamptz(3)
+  createdAt     DateTime         @default(now()) @db.Timestamptz(3)
+
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  appointment Appointment? @relation(fields: [appointmentId], references: [id], onDelete: SetNull)
+
+  @@index([userId, readAt, createdAt])
+}
